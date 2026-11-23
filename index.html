@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasser Ezzeddine</title>
+<meta name="description" content="Yasser Ezzeddine: native iOS (Swift) and Android (Kotlin) developer from Lebanon, co-creator of the award-winning Talkaboo device, Computer Science student at IUL.">
+<meta property="og:title" content="Yasser Ezzeddine, iOS and Android developer">
+<meta property="og:description" content="Native iPhone and Android apps for businesses in Lebanon, and Talkaboo, an award-winning device for children with speech difficulties.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yasserezzd.github.io/assets/avatar.jpg">
+<meta property="og:url" content="https://yasserezzd.github.io/">
+<meta name="theme-color" content="#EEF0F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F5C842'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='36' fill='%2315233F'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Kufi+Arabic:wght@600&display=swap">
+<style>
+:root {
+  /* Layout: left-aligned, type-led page on a 12-column grid. One loud moment: the full-bleed bear-yellow Talkaboo band. */
+  --paper: #EEF0F3;
+  --surface: #FFFFFF;
+  --ink: #15233F;
+  --slate: #4F5A70;
+  --line: #D3D8E1;
+  --bear: #F5C842;
+  --cedar: #1F7A4D;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --arabic: "Noto Kufi Arabic", "Geeza Pro", "Segoe UI", sans-serif;
+  --gutter: clamp(16px, 4vw, 40px);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1180px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; }
+h2 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: .95;
+  letter-spacing: -.03em;
+}
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
+.mark { font-weight: 800; font-stretch: 125%; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+.top ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.top nav a {
+  display: block; padding: 8px 12px; border-radius: 10px;
+  text-decoration: none; font-weight: 500; color: var(--slate); white-space: nowrap;
+}
+.top nav a:hover { color: var(--ink); background: var(--surface); }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 20px; border-radius: 12px; border: 1.5px solid var(--ink);
+  font-weight: 600; text-decoration: none; line-height: 1.2;
+  transition: background-color .15s, color .15s;
+}
+.btn:hover { background: var(--surface); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover { background: #22355C; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* Hero */
+.hero { padding-block: clamp(32px, 6vw, 88px) clamp(8px, 2vw, 24px); }
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 72px); align-items: end;
+}
+.status { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 28px; font-weight: 500; color: var(--slate); }
+.status .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cedar); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cedar) 20%, transparent); }
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 8.2vw, 6.6rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: .88;
+  letter-spacing: -.035em;
+}
+h1 .line { display: block; overflow: hidden; padding-bottom: .04em; }
+h1 .line > span { display: block; }
+.ar { margin: 20px 0 0; font-family: var(--arabic); font-weight: 600; font-size: clamp(1.375rem, 2.6vw, 2rem); line-height: 1.4; color: var(--slate); }
+.lede { margin: 28px 0 0; max-width: 33em; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; }
+.hero .actions { margin-top: 32px; }
+.portrait { margin: 0; position: relative; }
+.portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 32px; }
+.sticker {
+  position: absolute; left: -18px; bottom: 28px; max-width: 18em;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px 12px 12px; border-radius: 16px;
+  background: var(--bear); color: var(--ink);
+  font-weight: 700; font-size: .9375rem; line-height: 1.25; text-decoration: none;
+  box-shadow: 0 14px 30px -14px rgba(21, 35, 63, .55);
+}
+.sticker img { width: 44px; height: 44px; object-fit: cover; border-radius: 12px; flex: none; }
+.sticker span span { display: block; font-weight: 500; }
+
+/* Sections */
+.section { padding-block: clamp(56px, 7vw, 104px); }
+.section-head {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 20px 48px; align-items: end; margin-bottom: clamp(32px, 5vw, 56px);
+}
+.section-head p { margin: 0; max-width: 36em; font-size: 1.125rem; color: var(--slate); }
+
+/* Apps */
+.apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; align-items: start; }
+.app.app-feature { grid-column: 1 / -1; grid-template-columns: minmax(0, 3.4fr) minmax(300px, 390px) minmax(0, 4.6fr); gap: clamp(24px, 3vw, 40px); align-items: center; }
+.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.phones.single { grid-template-columns: minmax(0, 1fr); width: 52%; margin-inline: auto; }
+.brand { margin: 0; }
+.brand-tile {
+  display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: 16px;
+  background: radial-gradient(120% 90% at 50% 38%, #FFF3EA 0%, #FCDCC4 55%, #F6BE97 100%);
+}
+.brand-tile img { width: 46%; height: auto; filter: drop-shadow(0 22px 26px rgba(196, 82, 31, .38)); }
+.brand figcaption { margin-top: 8px; font-size: .875rem; color: var(--slate); }
+.shop { margin: 0; }
+.shop img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+.shop figcaption { margin-top: 8px; font-size: .875rem; color: var(--slate); }
+.app {
+  display: grid; grid-template-columns: minmax(150px, 190px) minmax(0, 1fr);
+  gap: 28px; align-items: start;
+  padding: clamp(20px, 3vw, 32px); border-radius: 24px; background: var(--surface);
+}
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; color: inherit; font: inherit; text-align: left; }
+.phone {
+  display: block; padding: 6px; border-radius: 32px; background: #0E1729;
+  box-shadow: inset 0 0 0 1.5px #33415F, 0 22px 40px -24px rgba(21, 35, 63, .6);
+}
+.phone img { width: 100%; aspect-ratio: 360 / 780; object-fit: cover; object-position: top; border-radius: 26px; background: #F8F8F8; }
+.phone img.fit { object-fit: contain; background: #FAFAFA; }
+.zoom:hover .phone, .zoom:focus-visible .phone { box-shadow: inset 0 0 0 1.5px #33415F, 0 26px 44px -22px rgba(21, 35, 63, .7); }
+.app h3 { margin: 0; font-size: 1.75rem; font-weight: 800; font-stretch: 115%; line-height: 1.05; letter-spacing: -.02em; }
+.app .kicker { margin: 6px 0 0; font-weight: 600; color: var(--slate); }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 0;
+  padding: 4px 12px; border-radius: 999px; font-size: .875rem; font-weight: 600;
+  background: color-mix(in srgb, var(--bear) 45%, var(--surface));
+}
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.app p.desc { margin: 14px 0 0; }
+.app ul.points { margin: 14px 0 0; padding-left: 1.1em; }
+.app ul.points li + li { margin-top: 4px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 18px 0 0; padding: 0; }
+.tags li { padding: 3px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: .875rem; font-weight: 500; white-space: nowrap; }
+
+
+/* Talkaboo */
+.talkaboo { background: var(--bear); }
+.tk-title { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 28px); flex-wrap: wrap; }
+.tk-title img { width: clamp(72px, 9vw, 104px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 26%; border: 3px solid var(--ink); }
+.talkaboo h2 { font-size: clamp(3rem, 9vw, 7rem); font-stretch: 125%; line-height: .9; letter-spacing: -.04em; }
+.tk-sub { margin: 24px 0 0; max-width: 24em; font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 600; line-height: 1.3; }
+.tk-grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 64px); align-items: start; margin-top: clamp(32px, 5vw, 56px);
+}
+.tk-copy p { margin: 0 0 14px; max-width: 34em; }
+.specs { margin: 28px 0 0; border-top: 1.5px solid var(--ink); }
+.specs > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(21, 35, 63, .28); }
+.specs dt { font-weight: 700; }
+.specs dd { margin: 0; }
+.tk-photo { margin: 0; }
+.tk-photo img { width: 100%; border-radius: 22px; border: 3px solid var(--ink); }
+.tk-photo figcaption { margin-top: 10px; font-size: .9375rem; }
+
+/* Awards */
+.awards { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.awards > li {
+  display: grid; grid-template-columns: 240px minmax(0, 1fr);
+  gap: 20px 40px; align-items: start; padding: 32px 0; border-bottom: 1px solid var(--line);
+}
+.awards .zoom { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.awards .zoom img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.awards .zoom:hover img { transform: scale(1.03); }
+.awards h3 { margin: 0; font-size: clamp(1.375rem, 2.4vw, 1.75rem); font-weight: 800; font-stretch: 112%; line-height: 1.1; letter-spacing: -.015em; }
+.awards .result { margin: 8px 0 0; font-weight: 700; font-size: 1.125rem; }
+.awards .detail { margin: 10px 0 0; max-width: 38em; color: var(--slate); }
+
+/* Toolbox */
+.tools {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px 24px; padding-top: 28px; border-top: 1.5px solid var(--ink);
+}
+.tools h3 { margin: 0 0 12px; font-size: 1.125rem; font-weight: 700; font-stretch: 110%; }
+.tools ul { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: 1.125rem; }
+
+/* About */
+.about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+.about figure { margin: 0; }
+.about figure img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 24px; }
+.about figcaption { margin-top: 10px; font-size: .9375rem; color: var(--slate); }
+.about p { margin: 20px 0 0; max-width: 34em; }
+.edu { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.edu li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.edu strong { display: block; font-stretch: 110%; }
+.edu span { color: var(--slate); }
+
+/* Contact */
+.contact { background: var(--ink); color: var(--paper); }
+.contact :focus-visible { outline-color: var(--bear); }
+.contact h2 { max-width: 12em; }
+.contact .intro { margin: 20px 0 0; max-width: 32em; font-size: 1.125rem; color: #C9D0DC; }
+.mail {
+  display: inline-block; margin-top: clamp(28px, 4vw, 44px);
+  font-family: var(--display); font-size: clamp(1.25rem, 4.6vw, 3.25rem); font-weight: 800; font-stretch: 112%;
+  letter-spacing: -.02em; line-height: 1.1; overflow-wrap: anywhere;
+  text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .18em; text-decoration-color: var(--bear);
+}
+.phone-line { margin: 14px 0 0; font-size: clamp(1.125rem, 2.2vw, 1.5rem); font-weight: 600; font-stretch: 110%; }
+.phone-line a { text-decoration: none; color: #C9D0DC; }
+.phone-line a:hover { color: var(--paper); }
+.contact .actions { margin-top: 32px; }
+.contact .btn.primary { background: var(--bear); border-color: var(--bear); color: var(--ink); }
+.contact .btn.primary:hover { background: #FFD966; }
+.contact .btn { border-color: #5B6A88; color: var(--paper); }
+.contact .btn:hover { background: #22355C; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: clamp(64px, 9vw, 112px); padding-top: 24px; border-top: 1px solid #2E3F63; font-size: .9375rem; color: #A9B3C5; }
+
+/* Image viewer */
+dialog.viewer { padding: 0; border: 0; border-radius: 18px; max-width: min(92vw, 1000px); max-height: 90vh; background: var(--surface); overflow: hidden; }
+dialog.viewer::backdrop { background: rgba(21, 35, 63, .78); }
+dialog.viewer img { max-height: calc(90vh - 56px); max-width: 100%; width: auto; margin: 0 auto; object-fit: contain; }
+dialog.viewer .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 12px 10px 18px; font-size: .9375rem; }
+dialog.viewer button { padding: 8px 14px; border: 1.5px solid var(--ink); border-radius: 10px; background: none; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+
+/* Load moment: the name rises into place once; respects reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  h1 .line > span { animation: rise .9s cubic-bezier(.2, .75, .1, 1) both; }
+  h1 .line:nth-child(2) > span { animation-delay: .09s; }
+  .portrait img { animation: settle 1s .1s cubic-bezier(.2, .75, .1, 1) both; }
+  .sticker { animation: pop .5s .75s cubic-bezier(.3, 1.4, .5, 1) both; }
+  dialog.viewer[open] { animation: settle .25s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@keyframes rise { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes settle { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.92); } to { opacity: 1; transform: none; } }
+
+/* Responsive */
+@media (max-width: 1040px) {
+  .apps { grid-template-columns: minmax(0, 1fr); }
+  .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hero .wrap, .tk-grid, .about .wrap, .section-head { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 440px; }
+  .sticker { left: 12px; }
+  .app.app-feature { grid-template-columns: minmax(0, 1fr); }
+  .phones { max-width: 360px; }
+  .shop img { aspect-ratio: 16 / 10; object-position: 50% 30%; }
+  .brand-tile { aspect-ratio: 16 / 10; }
+  .brand-tile img { width: 30%; }
+  .phones.single { width: auto; max-width: 180px; margin-inline: 0; }
+  .awards > li { grid-template-columns: 120px minmax(0, 1fr); gap: 16px 20px; }
+}
+@media (max-width: 720px) {
+  .top { position: static; }
+  .top .wrap { flex-direction: column; align-items: flex-start; gap: 4px; padding-block: 14px 6px; }
+  .top nav { width: calc(100% + 24px); overflow-x: auto; margin-inline: -12px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+  .top nav::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 560px) {
+  body { font-size: 1rem; }
+  .app, .app.app-feature { grid-template-columns: minmax(0, 1fr); }
+  .app > .zoom { max-width: 200px; }
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .awards > li { grid-template-columns: 88px minmax(0, 1fr); }
+  .awards .zoom { aspect-ratio: 1; }
+  .specs > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .mail { font-stretch: 96%; letter-spacing: -.01em; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Yasser Ezzeddine</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#talkaboo">Talkaboo</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#toolbox">Toolbox</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Available for freelance projects</p>
+        <h1><span class="line"><span>Yasser</span></span><span class="line"><span>Ezzeddine</span></span></h1>
+        <p class="ar"><span lang="ar" dir="rtl">ياسر عزالدين</span></p>
+        <p class="lede">I build native iPhone and Android apps for businesses in Lebanon, plus React websites. I also co-created Talkaboo, an award-winning device that helps children with speech difficulties be understood.</p>
+        <div class="actions">
+          <a class="btn primary" href="#apps">See my apps</a>
+          <a class="btn" href="https://github.com/yasserezzd">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="assets/yasser-portrait.jpg" width="1200" height="1500" alt="Yasser Ezzeddine at a café table with his MacBook">
+        <a class="sticker" href="#talkaboo">
+          <img src="assets/talkaboo-device.jpg" width="420" height="424" alt="">
+          <span>Best Creative Idea<span>Make:able Challenge 2025</span></span>
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="apps" aria-labelledby="apps-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="apps-title">Apps</h2>
+        <p>Native apps written in Swift for iPhone and Kotlin for Android, backed by Supabase or Firebase, and built around how each business actually runs.</p>
+      </div>
+
+      <div class="apps">
+        <article class="app app-feature">
+          <figure class="shop">
+            <button class="zoom" type="button" data-full="assets/ezzeddine-shop.jpg">
+              <img src="assets/ezzeddine-shop.jpg" width="1200" height="1500" alt="Ezzeddine Auto Service shop front, with a yellow sign listing car wash, tire, oil change and battery services" loading="lazy">
+              <span class="visually-hidden">Enlarge shop photo</span>
+            </button>
+            <figcaption>The shop the app was built for</figcaption>
+          </figure>
+          <div class="phones">
+            <button class="zoom" type="button" data-full="assets/ezzeddine-auto.jpg">
+              <span class="phone"><img src="assets/ezzeddine-auto.jpg" width="720" height="1560" alt="Ezzeddine Auto dashboard showing today's revenue in dollars and Lebanese pounds, with quick actions for services, sales, coffee, expenses, stock and analytics" loading="lazy"></span>
+              <span class="visually-hidden">Enlarge the dashboard screenshot</span>
+            </button>
+            <button class="zoom" type="button" data-full="assets/ezzeddine-add-service.jpg">
+              <span class="phone"><img src="assets/ezzeddine-add-service.jpg" width="720" height="1560" alt="Add Service screen with wash prices in Lebanese pounds for small, medium and large cars and SUVs, motorcycles, buses, and custom-priced tire repair" loading="lazy"></span>
+              <span class="visually-hidden">Enlarge the Add Service screenshot</span>
+            </button>
+          </div>
+          <div>
+            <h3>Ezzeddine Auto Service</h3>
+            <p class="kicker">Business app for a car wash and auto shop</p>
+            <p class="desc">The shop washes cars, sells and repairs tires, changes oil and sells batteries. The app lets the team log every job, sale and expense in a couple of taps, and shows the owner revenue, profit and trends at a glance.</p>
+            <ul class="points">
+              <li>One-tap pricing by vehicle: cars and SUVs by size, motorcycles, buses, and custom-priced tire repair</li>
+              <li>Log services, sales, coffee orders, expenses and stock</li>
+              <li>Daily revenue in US dollars and Lebanese pounds</li>
+              <li>Profit and analytics dashboards, with unit-tested pricing and analytics logic</li>
+            </ul>
+            <ul class="tags" aria-label="Built with">
+              <li>Android</li><li>Kotlin</li><li>Jetpack Compose</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="app app-feature">
+          <figure class="brand">
+            <span class="brand-tile"><img src="data:image/png;base64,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" width="280" height="280" alt="Woslet app icon: a shopping bag with a location pin"></span>
+            <figcaption>Local stores, delivered to your door</figcaption>
+          </figure>
+          <div class="phones single">
+            <button class="zoom" type="button" data-full="assets/woslet.jpg">
+              <span class="phone"><img class="fit" src="assets/woslet.jpg" width="760" height="1569" alt="Woslet sign-in screen with Apple, Google and email sign-in" loading="lazy"></span>
+              <span class="visually-hidden">Enlarge Woslet screenshot</span>
+            </button>
+          </div>
+          <div>
+            <h3>Woslet</h3>
+            <p class="kicker">Delivery app for local stores</p>
+            <p class="pill">Launching soon</p>
+            <p class="desc">People order from their favorite local stores and get it delivered to their door. Native on iPhone and Android, backed by Supabase.</p>
+            <ul class="points">
+              <li>Browse nearby stores and place orders</li>
+              <li>Sign in with Apple, Google or email</li>
+            </ul>
+            <ul class="tags" aria-label="Built with">
+              <li>iOS</li><li>Android</li><li>Swift</li><li>Kotlin</li><li>Supabase</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section talkaboo" id="talkaboo" aria-labelledby="talkaboo-title">
+    <div class="wrap">
+      <div class="tk-title">
+        <img src="assets/talkaboo-device.jpg" width="420" height="424" alt="The yellow Talkaboo bear device">
+        <h2 id="talkaboo-title">Talkaboo</h2>
+      </div>
+      <p class="tk-sub">A talking bear that helps children with speech sound disorders be understood.</p>
+
+      <div class="tk-grid">
+        <div class="tk-copy">
+          <p>A child speaks to the bear, and Talkaboo uses AI to turn unclear speech into clear pronunciation, then plays it back. Speech practice becomes something kids want to do, and it builds their confidence.</p>
+          <p>I'm one of Talkaboo's founders and creators. We built it as a team at Master's International School and took it to competitions in 2025.</p>
+          <dl class="specs">
+            <div><dt>Controller</dt><dd>Arduino Nano 33 BLE</dd></div>
+            <div><dt>Audio</dt><dd>Microphone, speaker and playback module</dd></div>
+            <div><dt>Enclosure</dt><dd>3D-printed bear, designed in Autodesk Fusion</dd></div>
+            <div><dt>Recognition</dt><dd>Best Creative Idea, ages 14–18, Make:able Challenge 2025. Silver medal, National Science Fair 2025.</dd></div>
+          </dl>
+        </div>
+        <figure class="tk-photo">
+          <img src="assets/talkaboo-booth.jpg" width="1170" height="916" alt="The Talkaboo exhibition stand: project poster, demo laptops, the device in its box and bear souvenirs for visitors" loading="lazy">
+          <figcaption>Our Talkaboo stand: the poster, a live demo and bear souvenirs for visitors.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="awards" aria-labelledby="awards-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="awards-title">Awards</h2>
+        <p>Three wins in 2025, from a national AI competition to an international assistive-technology challenge.</p>
+      </div>
+      <ul class="awards">
+        <li>
+          <button class="zoom" type="button" data-full="assets/makeable-certificate.jpg">
+            <img src="assets/makeable-certificate.jpg" width="1026" height="718" alt="Make:able Challenge 2025 finalist certificate for Yasser Ezzeddine" loading="lazy">
+            <span class="visually-hidden">Enlarge certificate</span>
+          </button>
+          <div>
+            <h3>Make:able Challenge 2025</h3>
+            <p class="result">Winner, Best Creative Idea (ages 14–18) and finalist</p>
+            <p class="detail">PrintLab and Autodesk's assistive technology design challenge. Talkaboo won Best Creative Idea in the 14–18 age group, and our team received finalist certificates from Robogeek Academy in July 2025.</p>
+          </div>
+        </li>
+        <li>
+          <button class="zoom" type="button" data-full="assets/trophy.jpg">
+            <img src="assets/trophy.jpg" width="1170" height="857" alt="Yasser holding the trophy and certificate from the national AI competition" loading="lazy">
+            <span class="visually-hidden">Enlarge photo</span>
+          </button>
+          <div>
+            <h3>Lebanese National AI Competition 2025</h3>
+            <p class="result">Winner</p>
+            <p class="detail">Won Lebanon's national artificial intelligence competition, organized by the Ministry of Technology and the Ministry of Education.</p>
+          </div>
+        </li>
+        <li>
+          <button class="zoom" type="button" data-full="assets/science-fair-certificate.jpg">
+            <img src="assets/science-fair-certificate.jpg" width="883" height="696" alt="Certificate from the 22nd National Science Fair 2025 for the Talkaboo project" loading="lazy">
+            <span class="visually-hidden">Enlarge certificate</span>
+          </button>
+          <div>
+            <h3>National Science Fair 2025</h3>
+            <p class="result">Silver medal, second place, with Talkaboo</p>
+            <p class="detail">The 22nd National Science Fair in Beirut, organized by the National Association for Science and Research (NASR), May 2025.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="toolbox" aria-labelledby="toolbox-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="toolbox-title">Toolbox</h2>
+        <p>Native first: each app is written in the platform's own language, so it feels at home on the phone it runs on.</p>
+      </div>
+      <div class="tools">
+        <div><h3>iOS</h3><ul><li>Swift</li><li>SwiftUI</li><li>Xcode</li></ul></div>
+        <div><h3>Android</h3><ul><li>Kotlin</li><li>Jetpack Compose</li><li>Android Studio</li></ul></div>
+        <div><h3>Web</h3><ul><li>React</li><li>JavaScript</li></ul></div>
+        <div><h3>Backend</h3><ul><li>Supabase</li><li>Firebase</li><li>Git and GitHub</li></ul></div>
+        <div><h3>Hardware</h3><ul><li>Arduino</li><li>Autodesk Fusion</li><li>3D printing</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <figure>
+        <img src="assets/workspace.jpg" width="1170" height="930" alt="Yasser's desk at night: Xcode and the iOS Simulator on a monitor, a MacBook, and a PC with green-lit fans" loading="lazy">
+        <figcaption>Where the apps get built.</figcaption>
+      </figure>
+      <div>
+        <h2 id="about-title">About</h2>
+        <p>I started out wiring Arduino boards and 3D-printing enclosures for science competitions. Today I spend most of my time in Xcode and Android Studio, building native apps and React websites for local businesses, from a car wash to delivery services.</p>
+        <p>I'm studying Computer Science at the Islamic University of Lebanon, and I take on freelance projects alongside my degree.</p>
+        <ul class="edu">
+          <li><strong>Computer Science</strong> <span>Islamic University of Lebanon (IUL), 2026 to present</span></li>
+          <li><strong>Master's International School, Lebanon</strong> <span>Where the Talkaboo team came together</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Have an app or website in mind?</h2>
+      <p class="intro">Tell me about your business and what you need. I build for iPhone, Android and the web.</p>
+      <a class="mail" href="mailto:yasser.ezzeddine.1@gmail.com">yasser.ezzeddine.1@gmail.com</a>
+      <p class="phone-line"><a href="tel:+96176689936">+961 76 689 936</a></p>
+      <div class="actions">
+        <a class="btn primary" href="https://wa.me/96176689936">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 01-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 01-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47a9.4 9.4 0 016.7 2.78 9.4 9.4 0 012.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.53A11.33 11.33 0 0012.04.6C5.76.6.64 5.71.64 12c0 2.01.52 3.97 1.52 5.7L.54 23.6l6.05-1.59a11.38 11.38 0 005.45 1.39h.01c6.28 0 11.4-5.11 11.4-11.4 0-3.05-1.19-5.91-3.35-8.03z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn" href="mailto:yasser.ezzeddine.1@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/yasserezzd">GitHub</a>
+      </div>
+      <div class="foot">
+        <span>© 2026 Yasser Ezzeddine</span>
+        <span>Made in Lebanon, hosted on GitHub Pages</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="viewer" id="viewer" aria-label="Image viewer">
+  <img src="" alt="">
+  <div class="bar"><span class="cap"></span><button type="button" class="close">Close</button></div>
+</dialog>
+
+<script>
+(function () {
+  var viewer = document.getElementById('viewer');
+  if (!viewer || typeof viewer.showModal !== 'function') return;
+  var img = viewer.querySelector('img');
+  var cap = viewer.querySelector('.cap');
+  document.querySelectorAll('[data-full]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var thumb = btn.querySelector('img');
+      img.src = btn.getAttribute('data-full');
+      img.alt = thumb ? thumb.alt : '';
+      cap.textContent = thumb ? thumb.alt : '';
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', function (e) {
+    if (e.target === viewer || e.target.closest('.close')) viewer.close();
+  });
+})();
+</script>
+</body>
+</html>
